@@ -1,0 +1,54 @@
+
+# Tiny Tapeout project information
+project:
+  title:        "Dual-Engine CRC-16/CRC-32"      # Project title
+  author:       "Chong Yao"      # Your name
+  discord:      "chongusss"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "Computes a CRC-16/CCITT-FALSE or CRC-32/MPEG-2 checksum over an 8-bit data input, selectable between a 1-bit/clock serial engine and an 8-bit/clock parallel engine."      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     10000000       # Clock frequency in Hz (or 0 if not applicable) -- CHANGE to your actual target frequency; this design has no inherent timing requirement (not VGA-derived), 10MHz is a placeholder
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_chongyaoo_crc"
+  
+  # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
+  source_files:
+    - "project.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+pinout:
+  # Inputs -- the data byte to feed into the CRC
+  ui[0]: "DATA_IN[0]"
+  ui[1]: "DATA_IN[1]"
+  ui[2]: "DATA_IN[2]"
+  ui[3]: "DATA_IN[3]"
+  ui[4]: "DATA_IN[4]"
+  ui[5]: "DATA_IN[5]"
+  ui[6]: "DATA_IN[6]"
+  ui[7]: "DATA_IN[7]"
+
+  # Outputs -- selected CRC byte, per uio[2]/uio[5] and the width selected by uio[4]
+  uo[0]: "CRC_OUT[0]"
+  uo[1]: "CRC_OUT[1]"
+  uo[2]: "CRC_OUT[2]"
+  uo[3]: "CRC_OUT[3]"
+  uo[4]: "CRC_OUT[4]"
+  uo[5]: "CRC_OUT[5]"
+  uo[6]: "CRC_OUT[6]"
+  uo[7]: "CRC_OUT[7]"
+
+  # Bidirectional pins
+  uio[0]: "START (pulse high 1 clock)"
+  uio[1]: "ENGINE_SEL (0=serial, 1=parallel)"
+  uio[2]: "BYTE_SEL[0]"
+  uio[3]: "BUSY (output, serial engine)"
+  uio[4]: "WIDTH_SEL (0=CRC-16/CCITT-FALSE, 1=CRC-32/MPEG-2)"
+  uio[5]: "BYTE_SEL[1] (CRC-32 mode only)"
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6
