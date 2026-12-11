@@ -1,8 +1,21 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# Tiny Tapeout Verilog Project Template
+# Dual-Engine CRC-16/CRC-32
 
-- [Read the documentation for project](docs/info.md)
+A Tiny Tapeout ASIC that computes a CRC checksum over an 8-bit data input, selectable between
+**CRC-16/CCITT-FALSE** and **CRC-32/MPEG-2**, using either a 1-bit/clock serial engine or an
+8-bit/clock parallel engine. All four combinations are implemented as independent accumulators
+on-chip and selected through the bidirectional control pins — see
+[docs/info.md](docs/info.md) for the full pin table, operating sequence, and known-good test
+vectors (`0x29B1` for CRC-16, `0x0376E6E7` for CRC-32, both against the ASCII bytes of
+`"123456789"`).
+
+Correctness is verified in `test/test.py` via cocotb: regression tests for both CRC-16 engines,
+equivalent tests for both CRC-32 engines against an independent reference implementation, and a
+dedicated test that switches width mid-stream to confirm the two accumulators never corrupt each
+other.
+
+- [Read the full documentation for this project](docs/info.md)
 
 ## What is Tiny Tapeout?
 
@@ -34,7 +47,6 @@ The GitHub action will automatically build the ASIC files using [LibreLane](http
 ## What next?
 
 - [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
 - Share your project on your social network of choice:
   - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
   - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
